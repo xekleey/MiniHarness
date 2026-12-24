@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MiniHarness Microterm Host</title>
+</head>
+<body>
+<script type="module">
+import { MicrotermHostCoordinator } from "./host-coordinator.mjs";
+
+let coordinator = null;
+
+function diag(msg) {
+  const text = String(msg);
+  try { console.log("[microterm-host]", text); } catch (_) {}
+  try { window.webkit?.messageHandlers?.mhDiag?.postMessage(text); } catch (_) {}
+}
+
+globalThis.__miniharnessTerminateMicrotermWorker = () => {
+  const active = coordinator;
+  coordinator = null;
+  if (active) {
+    try { active.teardown("host-terminated"); } catch (_) {}
+  }
+  return true;
+};
+
+async function bootHost() {
+  diag(`[stage:hostLoaded] crossOriginIsolated=${globalThis.crossOriginIsolated} SAB=${typeof SharedArrayBuffer}`);
+  if (!globalThis.crossOriginIsolated || typeof SharedArrayBuffer !== "function") {
+    throw new Error("Microterm requires crossOriginIsolated=true and SharedArrayBuffer (COOP/COEP).");
+  }
+  const resp = await fetch("./bootstrap.json", { cache: "no-store" });
+  if (!resp.ok) {
+    throw new Error(`Failed to fetch bootstrap.json: HTTP ${resp.status}`);
+  }
+  const config = await resp.json();
+  diag(`[stage:bootstrapLoaded] gen=${config.generation} smp=${config.smpCores}`);
+  coordinator = new MicrotermHostCoordinator(diag);
+  await coordinator.start(config);
+}
+
+bootHost().catch((err) => {
+  diag(`bootstrap failed: ${err?.stack || err?.message || err}`);
+  if (coordinator) {
+    try { coordinator.teardown("bootstrap-error"); } catch (_) {}
+    coordinator = null;
+  }
+});
+</script>
+</body>
+</html>

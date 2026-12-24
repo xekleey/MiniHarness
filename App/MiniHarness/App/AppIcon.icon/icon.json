@@ -1,0 +1,84 @@
+{
+  "fill" : {
+    "linear-gradient" : [
+      "display-p3:0.97647,0.98431,0.99608,1.00000",
+      "display-p3:0.88627,0.92157,0.96863,1.00000"
+    ]
+  },
+  "fill-specializations" : [
+    {
+      "appearance" : "dark",
+      "value" : {
+        "linear-gradient" : [
+          "display-p3:0.11765,0.13333,0.16863,1.00000",
+          "display-p3:0.05882,0.06667,0.09020,1.00000"
+        ]
+      }
+    }
+  ],
+  "groups" : [
+    {
+      "blur-material" : 0.25,
+      "layers" : [
+        {
+          "glass" : true,
+          "image-name" : "03-glyph.svg",
+          "name" : "Terminal Glyph"
+        }
+      ],
+      "lighting" : "combined",
+      "shadow" : {
+        "kind" : "layer-color",
+        "opacity" : 0.45
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.18
+      }
+    },
+    {
+      "blur-material" : 0.72,
+      "layers" : [
+        {
+          "glass" : true,
+          "image-name" : "02-front-glass.svg",
+          "name" : "Frosted Front Glass"
+        }
+      ],
+      "lighting" : "combined",
+      "shadow" : {
+        "kind" : "layer-color",
+        "opacity" : 0.5
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.68
+      }
+    },
+    {
+      "blur-material" : 0.45,
+      "layers" : [
+        {
+          "glass" : true,
+          "image-name" : "01-back-tile.svg",
+          "name" : "Sapphire Kernel Tile"
+        }
+      ],
+      "lighting" : "combined",
+      "shadow" : {
+        "kind" : "layer-color",
+        "opacity" : 0.55
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.35
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : "shared"
+  }
+}

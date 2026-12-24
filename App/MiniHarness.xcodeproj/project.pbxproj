@@ -1,0 +1,734 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		100000010000000000000001 /* MiniRuntimeSPI in Frameworks */ = {isa = PBXBuildFile; productRef = 200000010000000000000001 /* MiniRuntimeSPI */; };
+		100000020000000000000001 /* MiniAgentCore in Frameworks */ = {isa = PBXBuildFile; productRef = 200000020000000000000001 /* MiniAgentCore */; };
+		100000030000000000000001 /* MiniTerminalUI in Frameworks */ = {isa = PBXBuildFile; productRef = 200000030000000000000001 /* MiniTerminalUI */; };
+		100000040000000000000001 /* MiniRuntimeSPI in Frameworks */ = {isa = PBXBuildFile; productRef = 200000040000000000000001 /* MiniRuntimeSPI */; };
+		100000050000000000000001 /* MiniAgentCore in Frameworks */ = {isa = PBXBuildFile; productRef = 200000050000000000000001 /* MiniAgentCore */; };
+		100000060000000000000001 /* MiniTerminalUI in Frameworks */ = {isa = PBXBuildFile; productRef = 200000060000000000000001 /* MiniTerminalUI */; };
+		100000070000000000000001 /* MiniRuntimeTesting in Frameworks */ = {isa = PBXBuildFile; productRef = 200000070000000000000001 /* MiniRuntimeTesting */; };
+		100000080000000000000001 /* SwiftUIMath in Frameworks */ = {isa = PBXBuildFile; productRef = 200000080000000000000001 /* SwiftUIMath */; };
+		100000090000000000000001 /* SwiftUIMath in Frameworks */ = {isa = PBXBuildFile; productRef = 200000090000000000000001 /* SwiftUIMath */; };
+		100000110000000000000001 /* NIOSSH in Frameworks */ = {isa = PBXBuildFile; productRef = 200000110000000000000001 /* NIOSSH */; };
+		100000120000000000000001 /* NIOTransportServices in Frameworks */ = {isa = PBXBuildFile; productRef = 200000120000000000000001 /* NIOTransportServices */; };
+		100000130000000000000001 /* NIOCore in Frameworks */ = {isa = PBXBuildFile; productRef = 200000130000000000000001 /* NIOCore */; };
+		100000140000000000000001 /* NIOFoundationCompat in Frameworks */ = {isa = PBXBuildFile; productRef = 200000140000000000000001 /* NIOFoundationCompat */; };
+		100000150000000000000001 /* NIOSSH in Frameworks */ = {isa = PBXBuildFile; productRef = 200000150000000000000001 /* NIOSSH */; };
+		100000160000000000000001 /* NIOTransportServices in Frameworks */ = {isa = PBXBuildFile; productRef = 200000160000000000000001 /* NIOTransportServices */; };
+		100000170000000000000001 /* NIOCore in Frameworks */ = {isa = PBXBuildFile; productRef = 200000170000000000000001 /* NIOCore */; };
+		100000180000000000000001 /* NIOFoundationCompat in Frameworks */ = {isa = PBXBuildFile; productRef = 200000180000000000000001 /* NIOFoundationCompat */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		300000010000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 900000010000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 700000010000000000000001;
+			remoteInfo = MiniHarness;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		400000010000000000000001 /* MiniHarness.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MiniHarness.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		400000020000000000000001 /* MiniHarnessTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MiniHarnessTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		510000010000000000000001 /* Exceptions for "MiniHarness" folder in "MiniHarness" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				App/Info.plist,
+			);
+			target = 700000010000000000000001 /* MiniHarness */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		500000010000000000000001 /* MiniHarness */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				510000010000000000000001 /* Exceptions for "MiniHarness" folder in "MiniHarness" target */,
+			);
+			path = MiniHarness;
+			sourceTree = "<group>";
+		};
+		500000020000000000000001 /* MiniHarnessTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MiniHarnessTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		600000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000010000000000000001 /* MiniRuntimeSPI in Frameworks */,
+				100000020000000000000001 /* MiniAgentCore in Frameworks */,
+				100000030000000000000001 /* MiniTerminalUI in Frameworks */,
+				100000080000000000000001 /* SwiftUIMath in Frameworks */,
+				100000110000000000000001 /* NIOSSH in Frameworks */,
+				100000120000000000000001 /* NIOTransportServices in Frameworks */,
+				100000130000000000000001 /* NIOCore in Frameworks */,
+				100000140000000000000001 /* NIOFoundationCompat in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		600000020000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000040000000000000001 /* MiniRuntimeSPI in Frameworks */,
+				100000050000000000000001 /* MiniAgentCore in Frameworks */,
+				100000060000000000000001 /* MiniTerminalUI in Frameworks */,
+				100000070000000000000001 /* MiniRuntimeTesting in Frameworks */,
+				100000090000000000000001 /* SwiftUIMath in Frameworks */,
+				100000150000000000000001 /* NIOSSH in Frameworks */,
+				100000160000000000000001 /* NIOTransportServices in Frameworks */,
+				100000170000000000000001 /* NIOCore in Frameworks */,
+				100000180000000000000001 /* NIOFoundationCompat in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		650000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				500000010000000000000001 /* MiniHarness */,
+				500000020000000000000001 /* MiniHarnessTests */,
+				650000020000000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		650000020000000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				400000010000000000000001 /* MiniHarness.app */,
+				400000020000000000000001 /* MiniHarnessTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		700000010000000000000001 /* MiniHarness */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 800000020000000000000001 /* Build configuration list for PBXNativeTarget "MiniHarness" */;
+			buildPhases = (
+				750000010000000000000001 /* Sources */,
+				600000010000000000000001 /* Frameworks */,
+				760000010000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				500000010000000000000001 /* MiniHarness */,
+			);
+			name = MiniHarness;
+			packageProductDependencies = (
+				200000010000000000000001 /* MiniRuntimeSPI */,
+				200000020000000000000001 /* MiniAgentCore */,
+				200000030000000000000001 /* MiniTerminalUI */,
+				200000080000000000000001 /* SwiftUIMath */,
+				200000110000000000000001 /* NIOSSH */,
+				200000120000000000000001 /* NIOTransportServices */,
+				200000130000000000000001 /* NIOCore */,
+				200000140000000000000001 /* NIOFoundationCompat */,
+			);
+			productName = MiniHarness;
+			productReference = 400000010000000000000001 /* MiniHarness.app */;
+			productType = "com.apple.product-type.application";
+		};
+		700000020000000000000001 /* MiniHarnessTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 800000030000000000000001 /* Build configuration list for PBXNativeTarget "MiniHarnessTests" */;
+			buildPhases = (
+				750000020000000000000001 /* Sources */,
+				600000020000000000000001 /* Frameworks */,
+				760000020000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				780000010000000000000001 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				500000020000000000000001 /* MiniHarnessTests */,
+			);
+			name = MiniHarnessTests;
+			packageProductDependencies = (
+				200000040000000000000001 /* MiniRuntimeSPI */,
+				200000050000000000000001 /* MiniAgentCore */,
+				200000060000000000000001 /* MiniTerminalUI */,
+				200000070000000000000001 /* MiniRuntimeTesting */,
+				200000090000000000000001 /* SwiftUIMath */,
+				200000150000000000000001 /* NIOSSH */,
+				200000160000000000000001 /* NIOTransportServices */,
+				200000170000000000000001 /* NIOCore */,
+				200000180000000000000001 /* NIOFoundationCompat */,
+			);
+			productName = MiniHarnessTests;
+			productReference = 400000020000000000000001 /* MiniHarnessTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		900000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					700000010000000000000001 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					700000020000000000000001 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = 700000010000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = 800000010000000000000001 /* Build configuration list for PBXProject "MiniHarness" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = 650000010000000000000001;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				950000010000000000000001 /* XCLocalSwiftPackageReference "../MiniHarnessKit" */,
+				960000010000000000000001 /* XCRemoteSwiftPackageReference "swiftui-math" */,
+				960000020000000000000001 /* XCRemoteSwiftPackageReference "swift-nio-ssh" */,
+				960000030000000000000001 /* XCRemoteSwiftPackageReference "swift-nio-transport-services" */,
+				960000040000000000000001 /* XCRemoteSwiftPackageReference "swift-nio" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 650000020000000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				700000010000000000000001 /* MiniHarness */,
+				700000020000000000000001 /* MiniHarnessTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		760000010000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		760000020000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		750000010000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		750000020000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		780000010000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 700000010000000000000001 /* MiniHarness */;
+			targetProxy = 300000010000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		850000010000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		850000020000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		850000030000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MiniHarness/App/MiniHarness.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				"HEADER_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64/Headers",
+					"$(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64/Headers",
+				);
+				"HEADER_SEARCH_PATHS[sdk=iphonesimulator*]" = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64_x86_64-simulator/Headers",
+					"$(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64_x86_64-simulator/Headers",
+				);
+				INFOPLIST_FILE = MiniHarness/App/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lresolv",
+				);
+				"OTHER_LDFLAGS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64/libLibLwIPNet.a",
+					"$(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64/libLibTailscale.a",
+					"-lsqlite3",
+				);
+				"OTHER_LDFLAGS[sdk=iphonesimulator*]" = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64_x86_64-simulator/libLibLwIPNet.a",
+					"$(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64_x86_64-simulator/libLibTailscale.a",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = online.miniharness.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphoneos*]" = "$(inherited) HAS_TAILSCALE";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphonesimulator*]" = "$(inherited) HAS_TAILSCALE";
+				"SWIFT_INCLUDE_PATHS[sdk=iphoneos*]" = "$(inherited) $(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64/Headers $(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64/Headers";
+				"SWIFT_INCLUDE_PATHS[sdk=iphonesimulator*]" = "$(inherited) $(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64_x86_64-simulator/Headers $(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64_x86_64-simulator/Headers";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		850000040000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = MiniHarness/App/MiniHarness.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				"HEADER_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64/Headers",
+					"$(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64/Headers",
+				);
+				"HEADER_SEARCH_PATHS[sdk=iphonesimulator*]" = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64_x86_64-simulator/Headers",
+					"$(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64_x86_64-simulator/Headers",
+				);
+				INFOPLIST_FILE = MiniHarness/App/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lresolv",
+				);
+				"OTHER_LDFLAGS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64/libLibLwIPNet.a",
+					"$(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64/libLibTailscale.a",
+					"-lsqlite3",
+				);
+				"OTHER_LDFLAGS[sdk=iphonesimulator*]" = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64_x86_64-simulator/libLibLwIPNet.a",
+					"$(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64_x86_64-simulator/libLibTailscale.a",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = online.miniharness.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphoneos*]" = "$(inherited) HAS_TAILSCALE";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphonesimulator*]" = "$(inherited) HAS_TAILSCALE";
+				"SWIFT_INCLUDE_PATHS[sdk=iphoneos*]" = "$(inherited) $(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64/Headers $(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64/Headers";
+				"SWIFT_INCLUDE_PATHS[sdk=iphonesimulator*]" = "$(inherited) $(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64_x86_64-simulator/Headers $(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64_x86_64-simulator/Headers";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		850000050000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				"HEADER_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64/Headers",
+					"$(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64/Headers",
+				);
+				"HEADER_SEARCH_PATHS[sdk=iphonesimulator*]" = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64_x86_64-simulator/Headers",
+					"$(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64_x86_64-simulator/Headers",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.miniharness.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphoneos*]" = "$(inherited) HAS_TAILSCALE";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphonesimulator*]" = "$(inherited) HAS_TAILSCALE";
+				"SWIFT_INCLUDE_PATHS[sdk=iphoneos*]" = "$(inherited) $(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64/Headers $(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64/Headers";
+				"SWIFT_INCLUDE_PATHS[sdk=iphonesimulator*]" = "$(inherited) $(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64_x86_64-simulator/Headers $(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64_x86_64-simulator/Headers";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MiniHarness.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MiniHarness";
+			};
+			name = Debug;
+		};
+		850000060000000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				"HEADER_SEARCH_PATHS[sdk=iphoneos*]" = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64/Headers",
+					"$(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64/Headers",
+				);
+				"HEADER_SEARCH_PATHS[sdk=iphonesimulator*]" = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64_x86_64-simulator/Headers",
+					"$(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64_x86_64-simulator/Headers",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.miniharness.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphoneos*]" = "$(inherited) HAS_TAILSCALE";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[sdk=iphonesimulator*]" = "$(inherited) HAS_TAILSCALE";
+				"SWIFT_INCLUDE_PATHS[sdk=iphoneos*]" = "$(inherited) $(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64/Headers $(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64/Headers";
+				"SWIFT_INCLUDE_PATHS[sdk=iphonesimulator*]" = "$(inherited) $(PROJECT_DIR)/Frameworks/LibLwIPNet.xcframework/ios-arm64_x86_64-simulator/Headers $(PROJECT_DIR)/Frameworks/LibTailscale.xcframework/ios-arm64_x86_64-simulator/Headers";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MiniHarness.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MiniHarness";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		800000010000000000000001 /* Build configuration list for PBXProject "MiniHarness" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				850000010000000000000001 /* Debug */,
+				850000020000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		800000020000000000000001 /* Build configuration list for PBXNativeTarget "MiniHarness" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				850000030000000000000001 /* Debug */,
+				850000040000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		800000030000000000000001 /* Build configuration list for PBXNativeTarget "MiniHarnessTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				850000050000000000000001 /* Debug */,
+				850000060000000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		950000010000000000000001 /* XCLocalSwiftPackageReference "../MiniHarnessKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../MiniHarnessKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		960000010000000000000001 /* XCRemoteSwiftPackageReference "swiftui-math" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/gonzalezreal/swiftui-math.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.1.0;
+			};
+		};
+		960000020000000000000001 /* XCRemoteSwiftPackageReference "swift-nio-ssh" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-nio-ssh.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.15.0;
+			};
+		};
+		960000030000000000000001 /* XCRemoteSwiftPackageReference "swift-nio-transport-services" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-nio-transport-services.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.21.0;
+			};
+		};
+		960000040000000000000001 /* XCRemoteSwiftPackageReference "swift-nio" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-nio.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.65.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		200000010000000000000001 /* MiniRuntimeSPI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 950000010000000000000001 /* XCLocalSwiftPackageReference "../MiniHarnessKit" */;
+			productName = MiniRuntimeSPI;
+		};
+		200000020000000000000001 /* MiniAgentCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 950000010000000000000001 /* XCLocalSwiftPackageReference "../MiniHarnessKit" */;
+			productName = MiniAgentCore;
+		};
+		200000030000000000000001 /* MiniTerminalUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 950000010000000000000001 /* XCLocalSwiftPackageReference "../MiniHarnessKit" */;
+			productName = MiniTerminalUI;
+		};
+		200000040000000000000001 /* MiniRuntimeSPI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 950000010000000000000001 /* XCLocalSwiftPackageReference "../MiniHarnessKit" */;
+			productName = MiniRuntimeSPI;
+		};
+		200000050000000000000001 /* MiniAgentCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 950000010000000000000001 /* XCLocalSwiftPackageReference "../MiniHarnessKit" */;
+			productName = MiniAgentCore;
+		};
+		200000060000000000000001 /* MiniTerminalUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 950000010000000000000001 /* XCLocalSwiftPackageReference "../MiniHarnessKit" */;
+			productName = MiniTerminalUI;
+		};
+		200000070000000000000001 /* MiniRuntimeTesting */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 950000010000000000000001 /* XCLocalSwiftPackageReference "../MiniHarnessKit" */;
+			productName = MiniRuntimeTesting;
+		};
+		200000080000000000000001 /* SwiftUIMath */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 960000010000000000000001 /* XCRemoteSwiftPackageReference "swiftui-math" */;
+			productName = SwiftUIMath;
+		};
+		200000090000000000000001 /* SwiftUIMath */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 960000010000000000000001 /* XCRemoteSwiftPackageReference "swiftui-math" */;
+			productName = SwiftUIMath;
+		};
+		200000110000000000000001 /* NIOSSH */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 960000020000000000000001 /* XCRemoteSwiftPackageReference "swift-nio-ssh" */;
+			productName = NIOSSH;
+		};
+		200000120000000000000001 /* NIOTransportServices */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 960000030000000000000001 /* XCRemoteSwiftPackageReference "swift-nio-transport-services" */;
+			productName = NIOTransportServices;
+		};
+		200000130000000000000001 /* NIOCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 960000040000000000000001 /* XCRemoteSwiftPackageReference "swift-nio" */;
+			productName = NIOCore;
+		};
+		200000140000000000000001 /* NIOFoundationCompat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 960000040000000000000001 /* XCRemoteSwiftPackageReference "swift-nio" */;
+			productName = NIOFoundationCompat;
+		};
+		200000150000000000000001 /* NIOSSH */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 960000020000000000000001 /* XCRemoteSwiftPackageReference "swift-nio-ssh" */;
+			productName = NIOSSH;
+		};
+		200000160000000000000001 /* NIOTransportServices */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 960000030000000000000001 /* XCRemoteSwiftPackageReference "swift-nio-transport-services" */;
+			productName = NIOTransportServices;
+		};
+		200000170000000000000001 /* NIOCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 960000040000000000000001 /* XCRemoteSwiftPackageReference "swift-nio" */;
+			productName = NIOCore;
+		};
+		200000180000000000000001 /* NIOFoundationCompat */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 960000040000000000000001 /* XCRemoteSwiftPackageReference "swift-nio" */;
+			productName = NIOFoundationCompat;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 900000010000000000000001 /* Project object */;
+}

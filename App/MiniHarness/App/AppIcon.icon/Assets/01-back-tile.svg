@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Signature Apple System Cyan-to-Sapphire-Cobalt luminous gradient -->
+    <linearGradient id="appleBlueGlass" x1="12%" y1="6%" x2="88%" y2="94%">
+      <stop offset="0%" stop-color="#3EC5FF"/>
+      <stop offset="40%" stop-color="#0A84FF"/>
+      <stop offset="100%" stop-color="#1E4ED8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back luminous Apple-Blue Liquid Glass kernel tile, subtly tilted for organic layered depth -->
+  <rect x="192" y="186" width="572" height="572" rx="144" ry="144"
+        transform="rotate(-7.5 478 472)"
+        fill="url(#appleBlueGlass)"/>
+</svg>

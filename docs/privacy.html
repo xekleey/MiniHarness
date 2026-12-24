@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MiniHarness</title>
+  <meta name="description" content="MiniHarness Privacy Policy: zero developer data collection, local-first storage, iOS Keychain encrypted BYOK credentials, and direct user-configured AI provider connections." />
+  <link rel="icon" type="image/png" href="assets/app-icon-light.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --bg-elevated: rgba(255, 255, 255, 0.78);
+      --nav-bg: rgba(245, 245, 247, 0.76);
+      --text: #1d1d1f;
+      --text-secondary: #515154;
+      --text-tertiary: #6e6e73;
+      --border: rgba(0, 0, 0, 0.09);
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.11);
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "PingFang SC", "Hiragino Sans", sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0b0c0f;
+      --bg-elevated: rgba(28, 30, 36, 0.76);
+      --nav-bg: rgba(11, 12, 15, 0.76);
+      --text: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --text-tertiary: #86868b;
+      --border: rgba(255, 255, 255, 0.11);
+      --accent: #0a84ff;
+      --accent-soft: rgba(10, 132, 255, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 650;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .brand img { width: 26px; height: 26px; border-radius: 6px; }
+    .icon-dark { display: none; }
+    [data-theme="dark"] .icon-light { display: none; }
+    [data-theme="dark"] .icon-dark { display: block; }
+    .pill-switch {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      gap: 2px;
+    }
+    .pill-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 550;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+    .pill-switch button.active { background: var(--accent); color: #fff; }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 44px 20px 80px;
+    }
+    .header { margin-bottom: 28px; }
+    .header h1 {
+      font-size: clamp(28px, 4.5vw, 40px);
+      font-weight: 730;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+    .updated { font-size: 13.5px; color: var(--text-tertiary); }
+    .summary {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      font-size: 15px;
+    }
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 18px;
+      font-weight: 680;
+      margin-bottom: 10px;
+    }
+    .card p, .card li {
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+    .card ul {
+      padding-left: 20px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    footer {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-tertiary);
+    }
+    .footer-links { display: flex; gap: 16px; }
+    .footer-links a { color: var(--text-tertiary); }
+  </style>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="./">
+        <img class="icon-light" src="assets/app-icon-light.png" alt="MiniHarness" />
+        <img class="icon-dark" src="assets/app-icon-dark.png" alt="MiniHarness" />
+        <span>MiniHarness</span>
+      </a>
+      <div class="pill-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="zh">中文</button>
+        <button type="button" data-lang="ja">日本語</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="header">
+      <h1 data-i18n="title">Privacy Policy</h1>
+      <div class="updated" data-i18n="updated">Last updated: December 25, 2026</div>
+    </div>
+
+    <div class="summary" data-i18n="summary">
+      MiniHarness is an open-source, local-first Bring Your Own Key (BYOK) application. MiniHarness does not operate backend user servers, does not require an account, does not track you, and does not collect, sell, or share your personal data.
+    </div>
+
+    <section class="card">
+      <h2 data-i18n="s1_title">1. Data We Collect</h2>
+      <p data-i18n="s1_body">MiniHarness collects zero personal data, analytics, advertising identifiers, or telemetry on developer-controlled servers. All conversations, workspace files, preferences, and diagnostic logs stay locally on your device inside the iOS app sandbox.</p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="s2_title">2. Credentials &amp; On-Device Storage</h2>
+      <ul>
+        <li data-i18n="s2_b1">API keys, SSH private keys/passwords, OAuth tokens, Tailscale/Headscale auth keys, and secret environment variables are stored encrypted in the Apple iOS Keychain on your device.</li>
+        <li data-i18n="s2_b2">Chat histories, agent checkpoints, and workspace files are stored locally on your device. You can delete individual chats, workspaces, or uninstall the app to remove all local data.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="s3_title">3. Third-Party AI Providers &amp; User-Configured Endpoints</h2>
+      <p data-i18n="s3_body">MiniHarness connects directly from your device to the external endpoints that you explicitly configure and initiate:</p>
+      <ul>
+        <li data-i18n="s3_b1">AI Model Providers (e.g., OpenAI, Anthropic, Google Gemini, or custom OpenAI-compatible servers): prompts, attachments, and tool outputs you choose to send in a conversation are transmitted directly to your selected provider under that provider's own privacy policy.</li>
+        <li data-i18n="s3_b2">Remote SSH Hosts, Tailscale / Headscale Networks, MCP Servers, Web Search Providers, and Package Mirrors: connections occur only to hosts, control servers, and services you explicitly enable or configure.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="s4_title">4. Device Permissions</h2>
+      <ul>
+        <li data-i18n="s4_b1">Camera: used only when you explicitly capture a photo to attach to a conversation.</li>
+        <li data-i18n="s4_b2">Local Network: used only to connect to your configured LAN SSH hosts, MCP servers, or local-network AI endpoints.</li>
+        <li data-i18n="s4_b3">Notifications &amp; Background Processing: used optionally to continue active tasks in the background and notify you when they finish or pause.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="s5_title">5. Open Source Transparency &amp; Contact</h2>
+      <p data-i18n="s5_body">MiniHarness is licensed under GPLv3 and its source code is publicly auditable on GitHub. If you have privacy questions or support requests, please open an issue on GitHub or reach out in our Telegram community:</p>
+      <ul>
+        <li>GitHub Issues: <a href="https://github.com/xekleey/MiniHarness/issues" target="_blank" rel="noopener">github.com/xekleey/MiniHarness/issues</a></li>
+        <li>Telegram Community: <a href="https://t.me/miniharness" target="_blank" rel="noopener">t.me/miniharness</a></li>
+        <li>Website: <a href="https://miniharness.online" target="_blank" rel="noopener">miniharness.online</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 MiniHarness · GPLv3</div>
+    <div class="footer-links">
+      <a href="./" data-i18n="back_home">Home</a>
+      <a href="https://github.com/xekleey/MiniHarness" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://t.me/miniharness" target="_blank" rel="noopener">Telegram</a>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        title: "Privacy Policy",
+        updated: "Last updated: December 25, 2026",
+        summary: "MiniHarness is an open-source, local-first Bring Your Own Key (BYOK) application. MiniHarness does not operate backend user servers, does not require an account, does not track you, and does not collect, sell, or share your personal data.",
+        s1_title: "1. Data We Collect",
+        s1_body: "MiniHarness collects zero personal data, analytics, advertising identifiers, or telemetry on developer-controlled servers. All conversations, workspace files, preferences, and diagnostic logs stay locally on your device inside the iOS app sandbox.",
+        s2_title: "2. Credentials & On-Device Storage",
+        s2_b1: "API keys, SSH private keys/passwords, OAuth tokens, Tailscale/Headscale auth keys, and secret environment variables are stored encrypted in the Apple iOS Keychain on your device.",
+        s2_b2: "Chat histories, agent checkpoints, and workspace files are stored locally on your device. You can delete individual chats, workspaces, or uninstall the app to remove all local data.",
+        s3_title: "3. Third-Party AI Providers & User-Configured Endpoints",
+        s3_body: "MiniHarness connects directly from your device to the external endpoints that you explicitly configure and initiate:",
+        s3_b1: "AI Model Providers (e.g., OpenAI, Anthropic, Google Gemini, or custom OpenAI-compatible servers): prompts, attachments, and tool outputs you choose to send in a conversation are transmitted directly to your selected provider under that provider's own privacy policy.",
+        s3_b2: "Remote SSH Hosts, Tailscale / Headscale Networks, MCP Servers, Web Search Providers, and Package Mirrors: connections occur only to hosts, control servers, and services you explicitly enable or configure.",
+        s4_title: "4. Device Permissions",
+        s4_b1: "Camera: used only when you explicitly capture a photo to attach to a conversation.",
+        s4_b2: "Local Network: used only to connect to your configured LAN SSH hosts, MCP servers, or local-network AI endpoints.",
+        s4_b3: "Notifications & Background Processing: used optionally to continue active tasks in the background and notify you when they finish or pause.",
+        s5_title: "5. Open Source Transparency & Contact",
+        s5_body: "MiniHarness is licensed under GPLv3 and its source code is publicly auditable on GitHub. If you have privacy questions or support requests, please open an issue on GitHub or reach out in our Telegram community:",
+        back_home: "Home"
+      },
+      zh: {
+        title: "隐私政策",
+        updated: "最后更新：2026 年 12 月 25 日",
+        summary: "MiniHarness 是一款开源、本地优先的自备密钥（BYOK）应用。MiniHarness 不运营任何收集用户数据的云端服务器，无需注册账号，不进行广告追踪，也不会收集、出售或共享你的个人数据。",
+        s1_title: "1. 我们收集的数据",
+        s1_body: "MiniHarness 不向开发者服务器上传任何个人数据、埋点分析、广告标识符或使用遥测。你的全部对话记录、工作区文件、偏好设置与诊断日志均仅保存在本机 iOS 应用沙盒内。",
+        s2_title: "2. 凭据与本地存储",
+        s2_b1: "API Key、SSH 私钥/密码、OAuth 令牌、Tailscale/Headscale 预授权密钥以及敏感环境变量均加密存储在你设备上的 Apple iOS 钥匙串（Keychain）中。",
+        s2_b2: "聊天记录、Agent 快照与工作区文件均存储在本地。你可以随时删除单条会话、工作区，或卸载应用以彻底清除全部本地数据。",
+        s3_title: "3. 第三方 AI 服务商与用户自定义端点",
+        s3_body: "MiniHarness 仅从你的设备直接连接到你主动配置并发起的外部端点：",
+        s3_b1: "AI 模型服务商（如 OpenAI、Anthropic、Google Gemini 或自定义兼容接口）：你在对话中主动发送的文本、附件及工具输出会直连你所选的服务商，并受该服务商自身隐私政策约束。",
+        s3_b2: "远程 SSH 主机、Tailscale / Headscale 网络、MCP 服务、联网搜索服务商与软件镜像源：仅在你主动开启或配置时，连接到你指定的控制服务器、主机与服务。",
+        s4_title: "4. 设备权限说明",
+        s4_b1: "相机：仅在你主动拍照并作为附件发送到对话时使用。",
+        s4_b2: "本地网络：仅用于连接你配置的局域网 SSH 主机、MCP 服务或局域网内的 AI 端点。",
+        s4_b3: "通知与后台续跑：按需用于在后台继续执行未完成任务，并在任务完成或暂停时提醒你。",
+        s5_title: "5. 开源透明与联系方式",
+        s5_body: "MiniHarness 以 GPLv3 协议开源，全部源代码均可在 GitHub 公开审计。如有任何隐私疑问或技术支持需求，请通过以下方式联系：",
+        back_home: "返回主页"
+      },
+      ja: {
+        title: "プライバシーポリシー",
+        updated: "最終更新日：2026年12月25日",
+        summary: "MiniHarness はオープンソースかつローカルファーストの BYOK（自分の API キーを使用）アプリです。開発者側のユーザーサーバーを運用せず、アカウント登録やトラッキングを行わず、個人データを収集・販売・共有しません。",
+        s1_title: "1. 収集するデータ",
+        s1_body: "MiniHarness は開発者管理のサーバーへ個人情報、解析データ、広告識別子、テレメトリを一切送信しません。チャット履歴、ワークスペースファイル、設定、診断ログはすべてお使いの iOS デバイス内のサンドボックスに保存されます。",
+        s2_title: "2. 認証情報と端末内ストレージ",
+        s2_b1: "API キー、SSH 秘密鍵・パスワード、OAuth トークン、Tailscale/Headscale 認証キー、および秘密の環境変数は端末の Apple iOS キーチェーンに暗号化保存されます。",
+        s2_b2: "会話履歴・チェックポイント・ワークスペースファイルはローカルに保存され、アプリ内からの削除またはアンインストールにより完全に消去できます。",
+        s3_title: "3. サードパーティ AI プロバイダおよびユーザー設定エンドポイント",
+        s3_body: "MiniHarness はユーザーが明示的に設定・実行した外部エンドポイントへ端末から直接接続します：",
+        s3_b1: "AI プロバイダ（OpenAI、Anthropic、Google Gemini、カスタム互換エンドポイント等）：会話で送信したプロンプトや添付ファイルは選択したプロバイダへ直接送信され、各プロバイダのプライバシーポリシーが適用されます。",
+        s3_b2: "リモート SSH ホスト、Tailscale / Headscale ネットワーク、MCP サーバー、Web 検索プロバイダ、パッケージミラー：ユーザーが明示的に有効化・設定した場合にのみ接続します。",
+        s4_title: "4. デバイス権限",
+        s4_b1: "カメラ：会話へ添付する写真を撮影する場合にのみ使用します。",
+        s4_b2: "ローカルネットワーク：設定済みの LAN 内 SSH ホスト、MCP サーバー、ローカルネットワーク内 AI エンドポイントへの接続にのみ使用します。",
+        s4_b3: "通知とバックグラウンド継続処理：実行中タスクのバックグラウンド継続や完了・一時停止時の通知のために任意で使用します。",
+        s5_title: "5. オープンソースの透明性とお問い合わせ",
+        s5_body: "MiniHarness は GPLv3 ライセンスの下でソースコードを公開しています。プライバシーやサポートに関するお問い合わせは以下の窓口までご連絡ください：",
+        back_home: "ホームへ戻る"
+      }
+    };
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem("mh-theme");
+    htmlEl.setAttribute("data-theme", savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    const langButtons = document.querySelectorAll("[data-lang]");
+    function applyLang(lang) {
+      const dict = I18N[lang] || I18N.en;
+      htmlEl.lang = lang === "zh" ? "zh-Hans" : lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      langButtons.forEach((btn) => btn.classList.toggle("active", btn.getAttribute("data-lang") === lang));
+    }
+    const savedLang = localStorage.getItem("mh-lang");
+    const navLang = (navigator.language || "en").toLowerCase();
+    applyLang(savedLang || (navLang.startsWith("zh") ? "zh" : (navLang.startsWith("ja") ? "ja" : "en")));
+    langButtons.forEach((btn) => btn.addEventListener("click", () => {
+      const lang = btn.getAttribute("data-lang");
+      localStorage.setItem("mh-lang", lang);
+      applyLang(lang);
+    }));
+  </script>
+</body>
+</html>

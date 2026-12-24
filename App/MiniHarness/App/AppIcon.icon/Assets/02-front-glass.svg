@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Translucent glacial-sapphire Liquid Glass window pane (refracts the sapphire layer behind it) -->
+    <linearGradient id="frostedPane" x1="15%" y1="8%" x2="85%" y2="92%">
+      <stop offset="0%" stop-color="#E8F4FF" stop-opacity="0.70"/>
+      <stop offset="48%" stop-color="#96CEFF" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#5B98FF" stop-opacity="0.68"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Front level Liquid Glass terminal card overlapping the sapphire layer -->
+  <rect x="240" y="244" width="612" height="612" rx="152" ry="152"
+        fill="url(#frostedPane)"/>
+</svg>

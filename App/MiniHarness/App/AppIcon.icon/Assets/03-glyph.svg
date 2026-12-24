@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Crisp Apple frosted-snow white glass glyph -->
+    <linearGradient id="pureGlassWhite" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EAF3FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Refined Apple SF-Symbols-grade '>' prompt (closed filled path, exact curvature, optically centered) -->
+  <path
+    d="M 400.26 425.74 L 508.26 533.74 A 23.00 23.00 0 0 1 508.26 566.26 L 400.26 674.26 A 23.00 23.00 0 0 1 367.74 641.74 L 459.47 550.00 L 367.74 458.26 A 23.00 23.00 0 0 1 400.26 425.74 Z"
+    fill="url(#pureGlassWhite)"/>
+
+  <!-- Clean precision command bar '_' aligned to prompt baseline -->
+  <rect x="546" y="631" width="176" height="46" rx="23" ry="23"
+        fill="url(#pureGlassWhite)"/>
+</svg>

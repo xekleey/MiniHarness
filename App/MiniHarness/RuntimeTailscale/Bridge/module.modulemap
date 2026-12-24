@@ -1,0 +1,4 @@
+module LibTailscale {
+    header "TailscaleBridge.h"
+    export *
+}

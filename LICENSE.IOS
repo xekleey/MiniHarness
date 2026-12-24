@@ -1,0 +1,22 @@
+Additional Permission under GNU GPL version 3 section 7 (Apple App Store)
+
+The MiniHarness copyright holders are aware that the terms of service that
+apply to apps distributed via Apple's App Store services (including TestFlight)
+may conflict with certain rights granted under the GNU General Public License,
+version 3. The copyright holders of MiniHarness do not wish this conflict to
+prevent the otherwise-compliant distribution of MiniHarness or derived apps via
+the Apple App Store.
+
+Therefore, as an additional permission under Section 7 of the GNU General
+Public License version 3, we grant permission to distribute MiniHarness in
+object-code form through the Apple App Store and TestFlight under Apple's
+standard App Store Terms of Service, and commit not to pursue any license
+violation that results solely from the conflict between the GNU GPLv3 and the
+Apple App Store Terms of Service.
+
+In all other respects, all terms and conditions of the GNU General Public
+License version 3 remain in full force, including the requirement to make
+corresponding source code and license texts available to users.
+
+Upstream iSH (`ThirdParty/ish-arm64`) carries an equivalent App Store
+distribution exception in `ThirdParty/ish-arm64/LICENSE.IOS`.

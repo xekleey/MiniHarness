@@ -1,0 +1,30 @@
+# macOS / Xcode
+.DS_Store
+*.xcuserdatad
+*.xcscmblueprint
+*.xccheckout
+DerivedData/
+build/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+
+# Prebuilt native binaries & caches (rebuilt by Scripts/)
+App/Frameworks/ISHCore.xcframework/
+App/Frameworks/ISHAOT.xcframework/
+App/Frameworks/LibLwIPNet.xcframework/
+App/Frameworks/LibTailscale.xcframework/
+AOTImages/aot_*.S
+AOTImages/.build*
+App/MiniHarness/Resources/alpine-aarch64-fakefs.aar
+App/MiniHarness/Resources/MicrotermAssets.bundle/
+*.tar.gz
+*.tar.zst
+*.img
+
+# Local secrets & debug dumps
+.env
+.env.local
+*.local.xcconfig

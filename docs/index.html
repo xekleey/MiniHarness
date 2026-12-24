@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniHarness — iOS AI Chat, Local Linux &amp; Remote SSH</title>
+  <meta name="description" content="Open-source iOS 26+ app for AI chat, isolated local Debian 13 Linux, remote SSH, built-in Tailscale/Headscale, MCP, and ACP." />
+  <meta property="og:title" content="MiniHarness — iOS AI Chat, Local Linux &amp; Remote SSH" />
+  <meta property="og:description" content="Open-source iOS 26+ AI chat and coding workbench with isolated local Debian 13 Linux, native SSH, built-in Tailscale/Headscale, MCP, and ACP." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://miniharness.online/" />
+  <meta property="og:image" content="https://miniharness.online/assets/app-icon-light.png" />
+  <link rel="icon" type="image/png" href="assets/app-icon-light.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f5f7;
+      --bg-elevated: rgba(255, 255, 255, 0.74);
+      --bg-card-hover: rgba(255, 255, 255, 0.92);
+      --nav-bg: rgba(245, 245, 247, 0.72);
+      --text: #1d1d1f;
+      --text-secondary: #515154;
+      --text-tertiary: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.11);
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.12);
+      --purple: #6e56cf;
+      --purple-soft: rgba(110, 86, 207, 0.12);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 12px 36px rgba(0, 0, 0, 0.07);
+      --shadow-icon: 0 20px 44px rgba(0, 113, 227, 0.20), 0 4px 12px rgba(0, 0, 0, 0.08);
+      --mesh-1: rgba(0, 122, 255, 0.14);
+      --mesh-2: rgba(20, 184, 166, 0.13);
+      --mesh-3: rgba(110, 86, 207, 0.10);
+      --code-bg: rgba(0, 0, 0, 0.05);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", "PingFang SC", "Hiragino Sans", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0c0f;
+      --bg-elevated: rgba(28, 30, 36, 0.72);
+      --bg-card-hover: rgba(36, 39, 48, 0.88);
+      --nav-bg: rgba(11, 12, 15, 0.72);
+      --text: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --text-tertiary: #86868b;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --accent: #0a84ff;
+      --accent-hover: #3399ff;
+      --accent-soft: rgba(10, 132, 255, 0.18);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.24);
+      --shadow-md: 0 18px 48px rgba(0, 0, 0, 0.42);
+      --shadow-icon: 0 24px 52px rgba(10, 132, 255, 0.28), 0 6px 18px rgba(0, 0, 0, 0.45);
+      --mesh-1: rgba(10, 132, 255, 0.22);
+      --mesh-2: rgba(45, 212, 191, 0.16);
+      --mesh-3: rgba(139, 92, 246, 0.16);
+      --code-bg: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(640px 420px at 18% 8%, var(--mesh-1), transparent 68%),
+        radial-gradient(560px 380px at 84% 12%, var(--mesh-2), transparent 68%),
+        radial-gradient(620px 460px at 52% 64%, var(--mesh-3), transparent 72%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Glass Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 650;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      gap: 2px;
+    }
+    .pill-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 550;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .pill-switch button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .icon-btn:hover { background: var(--bg-card-hover); transform: translateY(-1px); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 13px 24px;
+      font-size: 15px;
+      box-shadow: 0 10px 26px rgba(10, 132, 255, 0.28);
+    }
+    .btn-primary:hover { background: var(--accent-hover); box-shadow: 0 14px 32px rgba(10, 132, 255, 0.36); }
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 12px 22px;
+      font-size: 15px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .btn-secondary:hover { background: var(--bg-card-hover); }
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px 88px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 72px 0 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-icon-wrap {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow-icon);
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+    .hero-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .icon-dark { display: none; }
+    [data-theme="dark"] .icon-light { display: none; }
+    [data-theme="dark"] .icon-dark { display: block; }
+
+    .badge-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      border: 1px solid rgba(10, 132, 255, 0.22);
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 60px);
+      font-weight: 750;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2.2vw, 20px);
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .hero-meta {
+      font-size: 13px;
+      color: var(--text-tertiary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 16px;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 64px;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 32px;
+    }
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 720;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    /* Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: saturate(160%) blur(20px);
+      -webkit-backdrop-filter: saturate(160%) blur(20px);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow-md);
+    }
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+    .ic-blue { background: var(--accent-soft); color: var(--accent); }
+    .ic-teal { background: var(--teal-soft); color: var(--teal); }
+    .ic-purple { background: var(--purple-soft); color: var(--purple); }
+    .card h3 {
+      font-size: 18px;
+      font-weight: 680;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Runtime Comparison Table */
+    .table-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: saturate(160%) blur(20px);
+      -webkit-backdrop-filter: saturate(160%) blur(20px);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    thead th {
+      font-size: 13px;
+      font-weight: 680;
+      color: var(--text);
+      background: rgba(127, 127, 127, 0.05);
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody td:first-child {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    tbody td { color: var(--text-secondary); }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 650;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .tag-blue { background: var(--accent-soft); color: var(--accent); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); }
+
+    /* Architecture Split */
+    .axes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .axis-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .axis-card h3 {
+      font-size: 18px;
+      font-weight: 680;
+      margin-bottom: 10px;
+    }
+    .axis-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .axis-card li {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      padding-left: 16px;
+      position: relative;
+    }
+    .axis-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      margin-top: 72px;
+      text-align: center;
+      padding: 48px 28px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--accent-soft), var(--teal-soft));
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .cta-banner h2 {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 730;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+    .cta-banner p {
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin: 0 auto 24px;
+      font-size: 15.5px;
+    }
+
+    footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-tertiary);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 860px) {
+      .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .axes { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .bento { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+      .nav-cta-hide { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="#">
+        <img class="icon-light" src="assets/app-icon-light.png" alt="MiniHarness" />
+        <img class="icon-dark" src="assets/app-icon-dark.png" alt="MiniHarness" />
+        <span>MiniHarness</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#runtimes" data-i18n="nav_runtimes">Runtimes</a>
+        <a href="#architecture" data-i18n="nav_arch">Architecture</a>
+        <a href="https://t.me/miniharness" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://github.com/xekleey/MiniHarness" target="_blank" rel="noopener">GitHub</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="pill-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="zh">中文</button>
+          <button type="button" data-lang="ja">日本語</button>
+        </div>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button>
+        <a class="btn btn-primary btn-sm nav-cta-hide" href="https://testflight.apple.com/join/W7WUxaxh" target="_blank" rel="noopener" data-i18n="nav_tf">TestFlight</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="margin-top:0">
+      <div class="hero-icon-wrap">
+        <img class="icon-light" src="assets/app-icon-light.png" alt="MiniHarness App Icon" />
+        <img class="icon-dark" src="assets/app-icon-dark.png" alt="MiniHarness App Icon" />
+      </div>
+
+      <div class="badge-row">
+        <span class="badge-dot"></span>
+        <span data-i18n="hero_badge">TestFlight Beta Open · GPLv3 Open Source</span>
+      </div>
+
+      <h1 data-i18n="hero_title">AI Chat, Local Linux &amp; SSH — Native on iOS</h1>
+      <p class="hero-sub" data-i18n="hero_sub">
+        An open-source iOS 26+ app that puts lightweight AI chat and a real Linux / SSH coding workbench in one place — with built-in Tailscale, MCP, and ACP.
+      </p>
+
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://testflight.apple.com/join/W7WUxaxh" target="_blank" rel="noopener" data-i18n="cta_tf">
+          Join TestFlight Beta
+        </a>
+        <a class="btn btn-secondary" href="https://t.me/miniharness" target="_blank" rel="noopener" data-i18n="cta_tg">
+          Join Telegram Group
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/xekleey/MiniHarness" target="_blank" rel="noopener" data-i18n="cta_github">
+          View Source on GitHub
+        </a>
+      </div>
+
+      <div class="hero-meta">
+        <span data-i18n="meta_ios">iOS 26+ (Debian 13 Linux)</span>
+        <span>·</span>
+        <span data-i18n="meta_byok">Bring Your Own API Key (iOS Keychain)</span>
+        <span>·</span>
+        <span data-i18n="meta_ts">Built-in Tailscale / Headscale</span>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <div class="section-eyebrow" data-i18n="feat_eyebrow">What It Does</div>
+        <h2 data-i18n="feat_title">Chat Lightly, Code When You Need To</h2>
+        <p data-i18n="feat_sub">Use it as a fast everyday AI chat app, or open a local Linux container or SSH host whenever you need to run real commands.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card">
+          <div class="card-icon ic-blue">💬</div>
+          <h3 data-i18n="f1_title">Fast, Separate Pure Chat</h3>
+          <p data-i18n="f1_desc">Lives in its own SQLite database and never boots a Linux runtime. Supports OpenAI Chat/Responses, Anthropic, and Gemini, plus branching, image/file attachments, and per-chat draft saving.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon ic-teal">🐧</div>
+          <h3 data-i18n="f2_title">Isolated Local Debian 13 Linux</h3>
+          <p data-i18n="f2_desc">Runs Linux 7.4 (Debian 13 Trixie, 1 GiB RAM, 32 GiB sparse ext4) in an isolated process. Guest OOMs never crash the app or abort active agent runs, and /workspaces stays intact across resets.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon ic-purple">🌐</div>
+          <h3 data-i18n="f3_title">Built-in Tailscale &amp; Headscale</h3>
+          <p data-i18n="f3_desc">Runs an embedded Tailscale node inside the app without touching your system VPN — coexists with Clash, Surge, or Shadowrocket. Supports Tailscale SSH, private LLM/MCP endpoints, and local container routing.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon ic-blue">🔐</div>
+          <h3 data-i18n="f4_title">Native SSH &amp; File Transfer</h3>
+          <p data-i18n="f4_desc">Built on swift-nio-ssh with connection multiplexing, binary SFTP v3, port forwarding, accept-new host-key checks, and per-host Auto / Direct / Tailscale routing.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon ic-teal">🔌</div>
+          <h3 data-i18n="f5_title">MCP, ACP &amp; Built-in Web</h3>
+          <p data-i18n="f5_desc">Connect Streamable HTTP, SSE, or local stdio MCP servers (with OAuth 2.1), drive external ACP CLIs like opencode or claude-agent-acp, and let the agent search, fetch, or browse pages.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon ic-purple">📱</div>
+          <h3 data-i18n="f6_title">Native iOS 26 Experience</h3>
+          <p data-i18n="f6_desc">UIKit shell with Liquid Glass, fast Markdown, code highlighting, and math rendering, grouped reasoning/tool runs, iOS 26 background continuation, DNS sync, and mirror speed tests.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="runtimes">
+      <div class="section-head">
+        <div class="section-eyebrow" data-i18n="rt_eyebrow">Runtimes</div>
+        <h2 data-i18n="rt_title">Local Linux + Remote SSH Hosts</h2>
+        <p data-i18n="rt_sub">The local Debian 13 container shares /workspaces and /var/harness with the host, so resetting the Linux disk never touches your project files.</p>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="th_aspect">Item</th>
+              <th>RuntimeMicroterm <span class="tag tag-teal" data-i18n="tag_local">Local · iOS 26+</span></th>
+              <th>RuntimeSSH <span class="tag tag-blue" data-i18n="tag_remote">Remote</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-i18n="tr_os">OS Requirement</td>
+              <td data-i18n="td_mt_os">iOS 26+</td>
+              <td>iOS 26+</td>
+            </tr>
+            <tr>
+              <td data-i18n="tr_env">Linux Environment</td>
+              <td>Debian 13 Trixie Slim (Linux 7.4, 1 GiB RAM, 32 GiB sparse <code>data.ext4</code>)</td>
+              <td data-i18n="td_ssh_env">Any Linux / Unix SSH host</td>
+            </tr>
+            <tr>
+              <td data-i18n="tr_fs">Files</td>
+              <td>9P2000.L over WASI (symlink-escape checks)</td>
+              <td>Native binary SFTP v3</td>
+            </tr>
+            <tr>
+              <td data-i18n="tr_net">Networking</td>
+              <td data-i18n="td_mt_net">Pure-C99 lwIP 2.2.1 L2 NAT, ICMP, multi-DNS failover, Tailscale hook, SSRF &amp; loopback guard</td>
+              <td data-i18n="td_ssh_net">Multiplexed SSH, port forwarding, Tailscale SOCKS5 &amp; Tailscale SSH</td>
+            </tr>
+            <tr>
+              <td data-i18n="tr_mirrors">Package Mirrors</td>
+              <td>Debian <code>trixie</code> (DEB822) · <code>pip</code> · <code>npm</code></td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="section-head">
+        <div class="section-eyebrow" data-i18n="arch_eyebrow">How It's Built</div>
+        <h2 data-i18n="arch_title">Clean Split Between Core Logic and iOS Runtimes</h2>
+        <p data-i18n="arch_sub"><code>MiniHarnessKit</code> is pure Swift 6 with no UIKit or WebKit dependencies, so core chat, agent, MCP, and safety tests run straight on macOS.</p>
+      </div>
+
+      <div class="axes">
+        <div class="axis-card">
+          <h3 data-i18n="ax1_title">Runtimes &amp; Networking</h3>
+          <p style="color:var(--text-secondary);font-size:14.5px" data-i18n="ax1_sub">All local and remote backends sit behind <code>ExecutionRuntime</code>.</p>
+          <ul>
+            <li data-i18n="ax1_b1">Local Debian 13 container mounts <code>/workspaces</code> and <code>/var/harness</code> via WASI 9P2000.L with symlink-escape checks and automatic recovery on guest OOM restarts.</li>
+            <li data-i18n="ax1_b2">Embedded <code>LibTailscale</code> (<code>tsnet</code>) bridges SSH, host HTTP, and the local container with an instant direct-mode off switch.</li>
+            <li data-i18n="ax1_b3">File checkpoints let you rewind or fork multi-turn edits safely.</li>
+          </ul>
+        </div>
+        <div class="axis-card">
+          <h3 data-i18n="ax2_title">Agents &amp; Pure Chat</h3>
+          <p style="color:var(--text-secondary);font-size:14.5px" data-i18n="ax2_sub">Built-in agent and external ACP CLIs share the same chat timeline.</p>
+          <ul>
+            <li data-i18n="ax2_b1">Built-in agent works on local Linux and bare SSH servers with zero remote setup, deterministic safety guardrails, and secret redaction.</li>
+            <li data-i18n="ax2_b2">Direct ACP client drives external stdio JSON-RPC agents natively.</li>
+            <li data-i18n="ax2_b3">Pure Chat stays completely separate from runtimes, tools, and workspaces.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-banner">
+      <h2 data-i18n="banner_title">Try MiniHarness on Your iPhone</h2>
+      <p data-i18n="banner_desc">Install the public TestFlight beta with your own API key, or build everything yourself from the GPLv3 repo on GitHub.</p>
+      <div class="cta-group" style="margin-bottom:0">
+        <a class="btn btn-primary" href="https://testflight.apple.com/join/W7WUxaxh" target="_blank" rel="noopener" data-i18n="cta_tf">
+          Join TestFlight Beta
+        </a>
+        <a class="btn btn-secondary" href="https://t.me/miniharness" target="_blank" rel="noopener" data-i18n="cta_tg">
+          Join Telegram Group
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/xekleey/MiniHarness/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener" data-i18n="cta_arch">
+          Read Architecture Docs
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 MiniHarness · <span data-i18n="footer_lic">GPLv3 Open Source</span></div>
+    <div class="footer-links">
+      <a href="https://testflight.apple.com/join/W7WUxaxh" target="_blank" rel="noopener">TestFlight</a>
+      <a href="https://t.me/miniharness" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://github.com/xekleey/MiniHarness" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/xekleey/MiniHarness/issues" target="_blank" rel="noopener">Issues</a>
+      <a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a>
+      <a href="https://github.com/xekleey/MiniHarness/blob/main/LICENSE" target="_blank" rel="noopener">GPLv3 License</a>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        nav_features: "Features",
+        nav_runtimes: "Runtimes",
+        nav_arch: "Architecture",
+        nav_tf: "TestFlight",
+        hero_badge: "TestFlight Beta Open · GPLv3 Open Source",
+        hero_title: "AI Chat, Local Linux & SSH — Native on iOS",
+        hero_sub: "An open-source iOS 26+ app that puts lightweight AI chat and a real Linux / SSH coding workbench in one place — with built-in Tailscale, MCP, and ACP.",
+        cta_tf: "Join TestFlight Beta",
+        cta_tg: "Join Telegram Group",
+        cta_github: "View Source on GitHub",
+        cta_arch: "Read Architecture Docs",
+        meta_ios: "iOS 26+ (Debian 13 Linux)",
+        meta_byok: "Bring Your Own API Key (iOS Keychain)",
+        meta_ts: "Built-in Tailscale / Headscale",
+        feat_eyebrow: "What It Does",
+        feat_title: "Chat Lightly, Code When You Need To",
+        feat_sub: "Use it as a fast everyday AI chat app, or open a local Linux container or SSH host whenever you need to run real commands.",
+        f1_title: "Fast, Separate Pure Chat",
+        f1_desc: "Lives in its own SQLite database and never boots a Linux runtime. Supports OpenAI Chat/Responses, Anthropic, and Gemini, plus branching, image/file attachments, and per-chat draft saving.",
+        f2_title: "Isolated Local Debian 13 Linux",
+        f2_desc: "Runs Linux 7.4 (Debian 13 Trixie, 1 GiB RAM, 32 GiB sparse ext4) in an isolated process. Guest OOMs never crash the app or abort active agent runs, and /workspaces stays intact across resets.",
+        f3_title: "Built-in Tailscale & Headscale",
+        f3_desc: "Runs an embedded Tailscale node inside the app without touching your system VPN — coexists with Clash, Surge, or Shadowrocket. Supports Tailscale SSH, private LLM/MCP endpoints, and local container routing.",
+        f4_title: "Native SSH & File Transfer",
+        f4_desc: "Built on swift-nio-ssh with connection multiplexing, binary SFTP v3, port forwarding, accept-new host-key checks, and per-host Auto / Direct / Tailscale routing.",
+        f5_title: "MCP, ACP & Built-in Web",
+        f5_desc: "Connect Streamable HTTP, SSE, or local stdio MCP servers (with OAuth 2.1), drive external ACP CLIs like opencode or claude-agent-acp, and let the agent search, fetch, or browse pages with strict SSRF/loopback protection.",
+        f6_title: "Native iOS 26 Experience",
+        f6_desc: "UIKit shell with Liquid Glass, fast Markdown, code highlighting, and math rendering, grouped reasoning/tool runs, iOS 26 background continuation, DNS sync, and mirror speed tests.",
+        rt_eyebrow: "Runtimes",
+        rt_title: "Local Linux + Remote SSH Hosts",
+        rt_sub: "The local Debian 13 container shares /workspaces and /var/harness with the host, so resetting the Linux disk never touches your project files.",
+        th_aspect: "Item",
+        tag_local: "Local · iOS 26+",
+        tag_remote: "Remote",
+        tr_os: "OS Requirement",
+        td_mt_os: "iOS 26+",
+        tr_env: "Linux Environment",
+        td_ssh_env: "Any Linux / Unix SSH host",
+        tr_fs: "Files",
+        tr_net: "Networking",
+        td_mt_net: "Pure-C99 lwIP 2.2.1 L2 NAT, ICMP, multi-DNS failover, Tailscale hook, SSRF & loopback guard",
+        td_ssh_net: "Multiplexed SSH, port forwarding, Tailscale SOCKS5 & Tailscale SSH",
+        tr_mirrors: "Package Mirrors",
+        arch_eyebrow: "How It's Built",
+        arch_title: "Clean Split Between Core Logic and iOS Runtimes",
+        arch_sub: "MiniHarnessKit is pure Swift 6 with no UIKit or WebKit dependencies, so core chat, agent, MCP, and safety tests run straight on macOS.",
+        ax1_title: "Runtimes & Networking",
+        ax1_sub: "All local and remote backends sit behind ExecutionRuntime.",
+        ax1_b1: "Local Debian 13 container mounts /workspaces and /var/harness via WASI 9P2000.L with symlink-escape checks and automatic recovery on guest OOM restarts.",
+        ax1_b2: "Embedded LibTailscale (tsnet) bridges SSH, host HTTP, and the local container with an instant direct-mode off switch.",
+        ax1_b3: "File checkpoints let you rewind or fork multi-turn edits safely.",
+        ax2_title: "Agents & Pure Chat",
+        ax2_sub: "Built-in agent and external ACP CLIs share the same chat timeline.",
+        ax2_b1: "Built-in agent works on local Linux and bare SSH servers with zero remote setup, deterministic safety guardrails, and secret redaction.",
+        ax2_b2: "Direct ACP client drives external stdio JSON-RPC agents natively.",
+        ax2_b3: "Pure Chat stays completely separate from runtimes, tools, and workspaces.",
+        banner_title: "Try MiniHarness on Your iPhone",
+        banner_desc: "Install the public TestFlight beta with your own API key, or build everything yourself from the GPLv3 repo on GitHub.",
+        footer_lic: "GPLv3 Open Source",
+        footer_privacy: "Privacy Policy"
+      },
+      zh: {
+        nav_features: "功能",
+        nav_runtimes: "运行时",
+        nav_arch: "架构",
+        nav_tf: "TestFlight",
+        hero_badge: "TestFlight 公测开放中 · GPLv3 开源",
+        hero_title: "手机上的 AI 对话、本地 Linux 与 SSH 工具",
+        hero_sub: "开源的 iOS 26+ 原生应用。日常聊聊天很轻快，要写代码或连服务器时直接打开本地 Linux 或 SSH，内置 Tailscale、MCP 和 ACP。",
+        cta_tf: "加入 TestFlight 公测",
+        cta_tg: "加入 Telegram 群",
+        cta_github: "查看 GitHub 源码",
+        cta_arch: "看架构文档",
+        meta_ios: "支持 iOS 26+（内置 Debian 13 Linux）",
+        meta_byok: "自带 API Key（存在本机钥匙串）",
+        meta_ts: "内置 Tailscale / Headscale",
+        feat_eyebrow: "能做什么",
+        feat_title: "聊天够轻，干活够用",
+        feat_sub: "平时当轻量 AI 聊天工具用，需要跑命令、改文件或连自己服务器时再切进工作区。",
+        f1_title: "独立的纯对话",
+        f1_desc: "单独走本地 SQLite，不进工作区不会启动 Linux。原生支持 OpenAI（Chat / Responses）、Anthropic 和 Gemini，带分支编辑、附件和分会话草稿记忆。",
+        f2_title: "隔离的本地 Debian 13 Linux",
+        f2_desc: "在独立隔离进程内运行 Linux 7.4（Debian 13 Trixie、1 GiB 内存、32 GiB 稀疏 ext4）。容器超限 OOM 不会带崩主应用或打断 Agent 任务，共享 /workspaces 与全局本地环境变量。",
+        f3_title: "内置 Tailscale / Headscale",
+        f3_desc: "应用内自带用户态节点，不用开系统 Tailscale VPN，能和 Clash、Surge、Shadowrocket 共存。支持 Tailscale SSH、访问内网大模型/MCP，以及本地容器透明访问内网。",
+        f4_title: "原生 SSH 与文件传输",
+        f4_desc: "基于 swift-nio-ssh，支持单连接多路复用、SFTP v3、端口转发、accept-new 指纹确认，以及按主机选择自动 / 直连 / Tailscale 路由。",
+        f5_title: "MCP、ACP 与内置网页工具",
+        f5_desc: "支持 Streamable HTTP、SSE、本地 stdio MCP（带 OAuth 2.1），也能直连 opencode、claude-agent-acp 等外部 CLI，自带联网搜索、抓取与内置浏览器（严格拦截回环与内网 SSRF）。",
+        f6_title: "原生 iOS 26 体验",
+        f6_desc: "UIKit 主框架配 Liquid Glass、流畅的 Markdown / 代码 / 数学公式渲染、思考与工具过程折叠归组、iOS 26 原生后台续跑、DNS 同步和镜像源测速。",
+        rt_eyebrow: "运行时",
+        rt_title: "本地 Linux + 远程 SSH",
+        rt_sub: "本地 Debian 13 容器与宿主共享 /workspaces 和 /var/harness，重置系统盘不会动你的项目文件。",
+        th_aspect: "项目",
+        tag_local: "本地 · iOS 26+",
+        tag_remote: "远程",
+        tr_os: "系统要求",
+        td_mt_os: "iOS 26+",
+        tr_env: "系统环境",
+        td_ssh_env: "任意 Linux / Unix SSH 主机",
+        tr_fs: "文件共享",
+        tr_net: "网络",
+        td_mt_net: "纯 C99 lwIP 2.2.1 二层 NAT、ICMP、多 DNS 故障切换、Tailscale 路由与回环/SSRF 防护",
+        td_ssh_net: "多路复用 SSH、端口转发、Tailscale SOCKS5 与 Tailscale SSH",
+        tr_mirrors: "软件源镜像",
+        arch_eyebrow: "内部结构",
+        arch_title: "核心逻辑与 iOS 运行时分开",
+        arch_sub: "核心包 MiniHarnessKit 是纯 Swift 6，不依赖 UIKit 或 WebKit，在 macOS 上就能直接跑聊天、Agent、MCP 和安全规则测试。",
+        ax1_title: "运行时与网络",
+        ax1_sub: "本地和远程执行环境统一走 ExecutionRuntime 接口。",
+        ax1_b1: "本地 Debian 13 容器通过 WASI 9P2000.L 挂载 /workspaces 和 /var/harness（防符号链接逃逸），隔离进程 OOM 重启时自动恢复不带崩主进程。",
+        ax1_b2: "内置 LibTailscale（tsnet）同时服务 SSH、宿主请求和本地容器，随时可切回直连。",
+        ax1_b3: "文件检查点支持多轮修改后一键回滚或分叉。",
+        ax2_title: "Agent 与纯对话",
+        ax2_sub: "内置 Agent 和外部 ACP CLI 共用同一套消息界面。",
+        ax2_b1: "内置 Agent 在本地 Linux 和普通 SSH 服务器上直接可用，不需要在远端装东西，带确定性安全护栏和密钥脱敏。",
+        ax2_b2: "原生 ACP 客户端直接驱动标准 stdio JSON-RPC 外部工具。",
+        ax2_b3: "纯对话和本地容器、工具注册表完全隔开，互不干扰。",
+        banner_title: "在 iPhone 上试试 MiniHarness",
+        banner_desc: "点 TestFlight 填上自己的 API Key 就能直接用，也可以去 GitHub 拉 GPLv3 源码自己编译。",
+        footer_lic: "GPLv3 开源协议",
+        footer_privacy: "隐私政策"
+      },
+      ja: {
+        nav_features: "機能",
+        nav_runtimes: "ランタイム",
+        nav_arch: "構造",
+        nav_tf: "TestFlight",
+        hero_badge: "TestFlight ベータ公開中 · GPLv3 オープンソース",
+        hero_title: "iPhone で動く AI チャット・ローカル Linux・SSH",
+        hero_sub: "普段の軽い AI チャットと、ローカル Linux や SSH サーバー上の開発作業を 1 つの iOS 26+ アプリにまとめました。Tailscale、MCP、ACP も内蔵しています。",
+        cta_tf: "TestFlight ベータに参加",
+        cta_tg: "Telegram グループに参加",
+        cta_github: "GitHub でソースを見る",
+        cta_arch: "設計ドキュメントを読む",
+        meta_ios: "iOS 26+（Debian 13 Linux 内蔵）",
+        meta_byok: "自分の API キー（キーチェーン保存）",
+        meta_ts: "Tailscale / Headscale 内蔵",
+        feat_eyebrow: "できること",
+        feat_title: "普段は軽くチャット、必要なときはそのまま開発",
+        feat_sub: "チャットだけなら軽く動き、コマンド実行やファイル編集が必要なときだけ Linux や SSH に切り替えられます。",
+        f1_title: "独立した Pure Chat",
+        f1_desc: "専用 SQLite で動き、チャット中はずっと Linux を起動しません。OpenAI（Chat / Responses）・Anthropic・Gemini に対応し、分岐、添付、会話ごとの下書き保存が使えます。",
+        f2_title: "隔離されたローカル Debian 13 Linux",
+        f2_desc: "独立したプロセス内で Linux 7.4（Debian 13 Trixie・1 GiB RAM・32 GiB スパース ext4）を実行。ゲスト側の OOM でアプリ本体や Agent が落ちず、/workspaces とグローバル環境変数を安全に共有します。",
+        f3_title: "アプリ内蔵 Tailscale / Headscale",
+        f3_desc: "システム VPN を使わずにアプリ内で Tailscale ノードを動かすため、Clash・Surge・Shadowrocket と共存できます。Tailscale SSH や自宅 LLM/MCP、コンテナからの内網接続に対応。",
+        f4_title: "ネイティブ SSH とファイル転送",
+        f4_desc: "swift-nio-ssh による多重化接続、SFTP v3、ポートフォワーディング、ホスト鍵確認に加え、ホスト単位で Auto / Direct / Tailscale を選べます。",
+        f5_title: "MCP・ACP・内蔵 Web ツール",
+        f5_desc: "Streamable HTTP・SSE・ローカル stdio MCP（OAuth 2.1 対応）や opencode / claude-agent-acp などの ACP CLI に接続でき、厳格なループバック / SSRF 保護付きで Web 検索・取得・内蔵ブラウザも備えています。",
+        f6_title: "ネイティブ iOS 26 体験",
+        f6_desc: "Liquid Glass 対応の UIKit シェル、Markdown・コード・数式表示、推論とツール実行のまとめ表示、iOS 26 バックグラウンド継続、DNS 同期、ミラー計測に対応。",
+        rt_eyebrow: "ランタイム",
+        rt_title: "ローカル Linux + リモート SSH",
+        rt_sub: "ローカル Debian 13 コンテナは /workspaces と /var/harness をホストと共有するため、システムディスクを初期化してもプロジェクトファイルはそのまま残ります。",
+        th_aspect: "項目",
+        tag_local: "ローカル · iOS 26+",
+        tag_remote: "リモート",
+        tr_os: "OS 要件",
+        td_mt_os: "iOS 26+",
+        tr_env: "Linux 環境",
+        td_ssh_env: "任意の Linux / Unix SSH ホスト",
+        tr_fs: "ファイル",
+        tr_net: "ネットワーク",
+        td_mt_net: "純 C99 lwIP 2.2.1 L2 NAT・ICMP・複数 DNS 切替・Tailscale ルーティング・SSRF/ループバック保護",
+        td_ssh_net: "多重化 SSH、ポート転送、Tailscale SOCKS5 / Tailscale SSH",
+        tr_mirrors: "ミラー設定",
+        arch_eyebrow: "設計",
+        arch_title: "コアロジックと iOS ランタイムを分離",
+        arch_sub: "MiniHarnessKit は UIKit や WebKit に依存しない純粋な Swift 6 パッケージなので、macOS 上でそのままコアテストを回せます。",
+        ax1_title: "ランタイムとネットワーク",
+        ax1_sub: "ローカル・リモートのどちらも ExecutionRuntime の後ろに統一しています。",
+        ax1_b1: "ローカル Debian 13 コンテナは WASI 9P2000.L で /workspaces と /var/harness を安全にマウントし、隔離プロセスが OOM 再起動しても自動復旧します。",
+        ax1_b2: "内蔵 LibTailscale（tsnet）が SSH・HTTP・ローカルコンテナを橋渡しし、いつでも直結へ戻せます。",
+        ax1_b3: "チェックポイント機能で複数ターンの編集を安全に巻き戻し・フォークできます。",
+        ax2_title: "エージェントと Pure Chat",
+        ax2_sub: "内蔵エージェントと外部 ACP CLI が同じチャット画面を共有します。",
+        ax2_b1: "内蔵エージェントはローカル Linux でも素の SSH サーバーでも追加導入なしで動作し、安全ガードレールと秘密情報マスクを備えます。",
+        ax2_b2: "Direct ACP クライアントで stdio JSON-RPC の外部 CLI をそのまま駆動。",
+        ax2_b3: "Pure Chat はランタイムやツールと完全に分けています。",
+        banner_title: "iPhone で MiniHarness を試してみる",
+        banner_desc: "TestFlight から自分の API キーですぐ使えます。GPLv3 ソースコードは GitHub で公開しています。",
+        footer_lic: "GPLv3 オープンソース",
+        footer_privacy: "プライバシーポリシー"
+      }
+    };
+
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const langButtons = document.querySelectorAll("[data-lang]");
+
+    function applyTheme(mode) {
+      htmlEl.setAttribute("data-theme", mode);
+      themeToggle.textContent = mode === "dark" ? "☀︎" : "☾";
+    }
+
+    const savedTheme = localStorage.getItem("mh-theme");
+    const initialTheme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    applyTheme(initialTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("mh-theme", next);
+      applyTheme(next);
+    });
+
+    function applyLang(lang) {
+      const dict = I18N[lang] || I18N.en;
+      htmlEl.lang = lang === "zh" ? "zh-Hans" : lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      langButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+    }
+
+    const savedLang = localStorage.getItem("mh-lang");
+    const navLang = (navigator.language || "en").toLowerCase();
+    const detectedLang = navLang.startsWith("zh") ? "zh" : (navLang.startsWith("ja") ? "ja" : "en");
+    applyLang(savedLang || detectedLang);
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.getAttribute("data-lang");
+        localStorage.setItem("mh-lang", lang);
+        applyLang(lang);
+      });
+    });
+  </script>
+</body>
+</html>

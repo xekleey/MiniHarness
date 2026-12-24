@@ -1,0 +1,64 @@
+#!/bin/sh
+# MiniHarness Guest Init for Microterm / TinyARM (Debian 13 Trixie Slim)
+# Fail-closed early boot: required mounts and network setup emit structured errors on hvc2
+# and halt cleanly instead of silently booting into a broken environment.
+set -eu
+
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+fail_boot() {
+    printf '[miniharness-init] FATAL: %s\n' "$1" >&2
+    sync 2>/dev/null || true
+    exit 1
+}
+
+# 1. Core virtual filesystems (mandatory)
+mountpoint -q /proc || mount -t proc proc /proc || fail_boot "mount /proc failed"
+mountpoint -q /sys  || mount -t sysfs sysfs /sys || fail_boot "mount /sys failed"
+mountpoint -q /dev  || mount -t devtmpfs devtmpfs /dev || fail_boot "mount /dev failed"
+
+# 2. Persistent ext4 data disk on /dev/vdb + writable overlayfs root (when root=/dev/vda ro)
+if [ "${MINIHARNESS_INIT_STAGE:-1}" = "1" ] && [ -b /dev/vdb ]; then
+    mount -t ext4 -o rw,noatime /dev/vdb /mnt/data || fail_boot "mount /dev/vdb (data.ext4) failed"
+    mkdir -p /mnt/data/upper /mnt/data/work
+    mount -t overlay overlay \
+        -o lowerdir=/,upperdir=/mnt/data/upper,workdir=/mnt/data/work \
+        /mnt/newroot || fail_boot "mount overlayfs root failed"
+    mkdir -p /mnt/newroot/mnt/lower /mnt/newroot/mnt/data \
+        /mnt/newroot/proc /mnt/newroot/sys /mnt/newroot/dev
+    cd /mnt/newroot
+    pivot_root . mnt/lower || fail_boot "pivot_root to overlayfs failed"
+    mount --move /mnt/lower/proc /proc || fail_boot "move /proc failed"
+    mount --move /mnt/lower/sys /sys   || fail_boot "move /sys failed"
+    mount --move /mnt/lower/dev /dev   || fail_boot "move /dev failed"
+    mount --move /mnt/lower/mnt/data /mnt/data || fail_boot "move /mnt/data failed"
+    export MINIHARNESS_INIT_STAGE=2
+    exec /sbin/miniharness-init
+fi
+
+mkdir -p /dev/pts /tmp /run /mnt/host /mnt/data /workspaces /var/harness
+mountpoint -q /dev/pts || mount -t devpts devpts /dev/pts || fail_boot "mount /dev/pts failed"
+mountpoint -q /tmp     || mount -t tmpfs -o mode=1777 tmpfs /tmp || fail_boot "mount /tmp failed"
+mountpoint -q /run     || mount -t tmpfs -o mode=0755 tmpfs /run || fail_boot "mount /run failed"
+
+# 3. Host 9P2000.L share (`wasi0` virtual container root) with `cache=none` (mandatory)
+mount -t 9p -o trans=virtio,version=9p2000.L,cache=none,nodev,nosuid wasi0 /mnt/host \
+    || fail_boot "mount 9p wasi0 (cache=none) failed"
+[ -d /mnt/host/workspaces ] || fail_boot "host mount missing /mnt/host/workspaces"
+[ -d /mnt/host/harness ]    || fail_boot "host mount missing /mnt/host/harness"
+mount --bind /mnt/host/workspaces /workspaces || fail_boot "bind mount /workspaces failed"
+mount --bind /mnt/host/harness /var/harness   || fail_boot "bind mount /var/harness failed"
+
+# 4. Loopback & virtual L2 Ethernet interface (static LibLwIPNet 10.0.2.15/24, gw/dns 10.0.2.2)
+ip link set lo up || fail_boot "bring up loopback failed"
+if [ -d /sys/class/net/eth0 ]; then
+    ip link set eth0 up || fail_boot "bring up eth0 failed"
+    ip addr replace 10.0.2.15/24 dev eth0 || fail_boot "configure eth0 address failed"
+    ip route replace default via 10.0.2.2 dev eth0 || fail_boot "configure eth0 default route failed"
+fi
+
+printf "nameserver 10.0.2.2\n" > /etc/resolv.conf
+
+# 5. Hand off PID 1 cleanly to the binary control/data daemon
+[ -x /sbin/miniharness-guestd ] || fail_boot "missing executable /sbin/miniharness-guestd"
+exec /sbin/miniharness-guestd
